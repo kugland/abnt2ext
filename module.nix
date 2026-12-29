@@ -8,7 +8,7 @@ let
   abnt2ext = fetchGit {
     url = "https://github.com/kugland/abnt2ext.git";
     ref = "main";
-    rev = "1e8cf48fdfc2c5c76729aa07033b7863f70417cd"; # main
+    rev = "0a00f1ef3597cf60498526e85d723683aadfdca3"; # main
   };
 
 in
