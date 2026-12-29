@@ -1,22 +1,13 @@
-{ pkgs, lib, config, ... }:
-
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 with lib;
-
 let
   cfg = config.customization.abnt2ext;
-
-  # Complete keymap, for compositors that cannot load a symbols file.
-  compiledKeymap = pkgs.runCommand "abnt2ext.xkb"
-    { nativeBuildInputs = [ pkgs.libxkbcommon ]; }
-    ''
-      mkdir symbols
-      cp ${./abnt2ext} symbols/abnt2ext
-      xkbcli compile-keymap --format v1 --include . --include-defaults \
-        --layout abnt2ext > $out
-    '';
-
-in
-{
+in {
   options.customization.abnt2ext = {
     enable = mkEnableOption "Enable ABNT2 extended keyboard layout";
     setAsDefault = mkOption {
@@ -36,7 +27,7 @@ in
     compiledKeymap = mkOption {
       type = lib.types.package;
       readOnly = true;
-      default = compiledKeymap;
+      default = pkgs.callPackage ./package.nix {};
       defaultText = literalMD "keymap compiled from the `abnt2ext` symbols file";
       description = ''
         Complete XKB keymap file, for example for Hyprland's `kb_file` or
@@ -46,16 +37,15 @@ in
   };
 
   config = mkIf cfg.enable {
-    services.xserver = {
+    services.xserver.xkb = {
       extraLayouts.abnt2ext = {
         description = "ABNT2 extended keyboard";
-        languages = [ "br" ];
+        languages = ["br"];
         symbolsFile = ./abnt2ext;
       };
-    } // (if cfg.setAsDefault then {
-      layout = "abnt2ext";
-      xkbVariant = "";
-    } else { });
+      layout = mkIf cfg.setAsDefault "abnt2ext";
+      variant = mkIf cfg.setAsDefault "";
+    };
 
     console.keyMap = mkIf cfg.setAsConsoleKeyMap (mkDefault "${./abnt2ext.map}");
   };
