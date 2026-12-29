@@ -20,6 +20,15 @@ in
       default = false;
       description = "Set ABNT2 extended keyboard layout as default";
     };
+    setAsConsoleKeyMap = mkOption {
+      type = lib.types.bool;
+      default = cfg.setAsDefault;
+      defaultText = literalExpression "config.customization.abnt2ext.setAsDefault";
+      description = ''
+        Use the ABNT2 extended keymap on the virtual consoles. Caps Lock acts
+        as Control in it. An explicit `console.keyMap` takes precedence.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -33,5 +42,7 @@ in
       layout = "abnt2ext";
       xkbVariant = "";
     } else { });
+
+    console.keyMap = mkIf cfg.setAsConsoleKeyMap (mkDefault "${abnt2ext}/abnt2ext.map");
   };
 }
