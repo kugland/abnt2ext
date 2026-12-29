@@ -1,0 +1,436 @@
+# abnt2ext.map
+# ABNT2 Extended for the Linux console, matching the XKB layout in abnt2ext.
+#
+# Based on br-abnt2.map from kbd, by Antonio Dias, Ruda Moura and Vinícius
+# Oliveira. It does not include br-abnt2.map, because the kernel accepts fewer
+# than 256 compose entries and the Latin-1 table there would use up most of them.
+#
+# Differences from the XKB layout:
+#   - dead_belowmacron (Shift+AltGr+~) does not exist in the kernel.
+#   - Dead keys combine only with the letters listed at the end of this file.
+#   - The Super and Menu keys keep their br-abnt2 console functions.
+
+alt_is_meta
+keymaps 0-6,8,12
+include "qwerty-layout"
+include "linux-with-alt-and-altgr"
+strings as usual
+
+# Symbol keys: plain, Shift, AltGr, Shift+AltGr
+keycode  2 = one          exclam          U+00B9         U+00A1             # ¹ ¡
+keycode  3 = two          at              U+00B2         U+00BD             # ² ½
+keycode  4 = three        numbersign      U+00B3         U+00BE             # ³ ¾
+  control keycode 4 = Escape
+keycode  5 = four         dollar          dead_currency  U+00BC             # dead_currency ¼
+  control keycode 5 = Control_backslash
+  control alt keycode 5 = Meta_Control_backslash
+keycode  6 = five         percent         U+2030         U+215C             # ‰ ⅜
+keycode  7 = six          dead_diaeresis  U+00AC         dead_kdoubleacute  # ¬ dead_doubleacute
+keycode  8 = seven        ampersand       U+25CF         U+00B1             # ● ±
+  control keycode 8 = Control_underscore
+  control alt keycode 8 = Meta_Control_underscore
+keycode  9 = eight        asterisk        U+00D7         U+00F7             # × ÷
+  control keycode 9 = Delete
+  control alt keycode 9 = Meta_Delete
+keycode 10 = nine         parenleft       U+2018         U+201C             # ‘ “
+keycode 11 = zero         parenright      U+2019         U+201D             # ’ ”
+keycode 12 = minus        underscore      U+2013         U+2014             # – —
+  control keycode 12 = Control_underscore
+keycode 13 = equal        plus            U+00A7         U+2260             # § ≠
+keycode 26 = dead_acute   dead_grave      dead_kbreve    dead_macron        # dead_breve dead_macron
+  control keycode 26 = Escape
+keycode 27 = bracketleft  braceleft       U+00AA         U+00AB             # ª «
+keycode 39 = +ccedilla    +Ccedilla       dead_cedilla   dead_kogonek       # dead_cedilla dead_ogonek
+keycode 40 = dead_tilde   dead_circumflex dead_kcaron    VoidSymbol         # dead_caron (none)
+  shift control keycode 40 = Control_asciicircum
+keycode 41 = apostrophe   quotedbl        U+2032         U+2033             # ′ ″
+  control keycode 41 = nul
+  alt keycode 41 = Meta_grave
+keycode 43 = bracketright braceright      U+00BA         U+00BB             # º »
+  control keycode 43 = Control_bracketright
+  control alt keycode 43 = Meta_Control_bracketright
+keycode 51 = comma        less            U+2026         U+2264             # … ≤
+keycode 52 = period       greater         U+00B7         U+2265             # · ≥
+  control keycode 52 = Compose
+keycode 53 = semicolon    colon           dead_belowdot  dead_abovedot      # dead_belowdot dead_abovedot
+keycode 86 = backslash    bar             dead_stroke    dead_abovering     # dead_stroke dead_abovering
+  alt keycode 86 = Meta_less
+keycode 89 = slash        question        U+00B0         U+00BF             # ° ¿
+  control keycode 89 = Delete
+  alt keycode 89 = Meta_slash
+
+# Letter keys: the letters themselves come from qwerty-layout
+altgr       keycode 16 = slash        # Q: /
+shift altgr keycode 16 = backslash    # Q: \
+altgr       keycode 17 = question     # W: ?
+shift altgr keycode 17 = U+00BF       # W: ¿
+altgr       keycode 18 = U+20AC       # E: €
+shift altgr keycode 18 = U+212F       # E: ℯ
+altgr       keycode 19 = U+00B6       # R: ¶
+shift altgr keycode 19 = U+00AE       # R: ®
+altgr       keycode 20 = U+00FE       # T: þ
+shift altgr keycode 20 = U+00DE       # T: Þ
+altgr       keycode 21 = U+2190       # Y: ←
+shift altgr keycode 21 = U+00A5       # Y: ¥
+altgr       keycode 22 = U+00FC       # U: ü
+shift altgr keycode 22 = U+00DC       # U: Ü
+altgr       keycode 23 = U+221E       # I: ∞
+shift altgr keycode 23 = U+0131       # I: ı
+altgr       keycode 24 = U+0153       # O: œ
+shift altgr keycode 24 = U+0152       # O: Œ
+altgr       keycode 25 = U+00F8       # P: ø
+shift altgr keycode 25 = U+00D8       # P: Ø
+altgr       keycode 30 = U+00E6       # A: æ
+shift altgr keycode 30 = U+00C6       # A: Æ
+altgr       keycode 31 = U+00DF       # S: ß
+shift altgr keycode 31 = U+266F       # S: ♯
+altgr       keycode 32 = U+00F0       # D: ð
+shift altgr keycode 32 = U+00D0       # D: Ð
+altgr       keycode 33 = U+0192       # F: ƒ
+shift altgr keycode 33 = U+00AA       # F: ª
+altgr       keycode 34 = dead_greek   # G: dead_greek
+shift altgr keycode 34 = U+014A       # G: Ŋ
+altgr       keycode 35 = U+02BE       # H: ʾ
+shift altgr keycode 35 = U+02BF       # H: ʿ
+altgr       keycode 36 = dead_hook    # J: dead_hook
+shift altgr keycode 36 = dead_horn    # J: dead_horn
+altgr       keycode 37 = U+0138       # K: ĸ
+shift altgr keycode 37 = U+2713       # K: ✓
+altgr       keycode 38 = U+0142       # L: ł
+shift altgr keycode 38 = U+0141       # L: Ł
+altgr       keycode 44 = U+2190       # Z: ←
+shift altgr keycode 44 = U+27F7       # Z: ⟷
+altgr       keycode 45 = U+2191       # X: ↑
+shift altgr keycode 45 = U+2715       # X: ✕
+altgr       keycode 46 = U+2193       # C: ↓
+shift altgr keycode 46 = U+00A9       # C: ©
+altgr       keycode 47 = U+2192       # V: →
+shift altgr keycode 47 = U+201A       # V: ‚
+altgr       keycode 48 = U+20BF       # B: ₿
+shift altgr keycode 48 = U+266D       # B: ♭
+altgr       keycode 49 = U+201D       # N: ”
+shift altgr keycode 49 = U+266E       # N: ♮
+altgr       keycode 50 = U+00B5       # M: µ
+shift altgr keycode 50 = U+2122       # M: ™
+
+# Editing, modifier and system keys
+keycode  1 = Escape
+keycode 14 = Delete
+  control keycode 14 = BackSpace
+keycode 15 = Tab
+  shift keycode 15 = Meta_Tab
+keycode 28 = Return
+  alt keycode 28 = Meta_Control_m
+keycode 29 = Control
+keycode 42 = Shift
+keycode 54 = Shift
+keycode 56 = Alt
+keycode 57 = space
+  control keycode 57 = nul
+# Caps Lock acts as Control, like caps:ctrl_modifier
+keycode 58 = Control
+keycode 69 = Num_Lock
+  shift keycode 69 = Bare_Num_Lock
+keycode 70 = Scroll_Lock Show_Memory Show_Registers VoidSymbol Show_State
+  alt keycode 70 = Scroll_Lock
+keycode 83 = KP_Comma
+  shift keycode 83 = comma
+  control alt keycode 83 = Boot
+keycode 121 = KP_Period
+  shift keycode 121 = period
+keycode 125 = Scroll_Backward
+keycode 126 = Scroll_Forward
+keycode 127 = Compose
+
+# Dead keys. The first character is the one the kernel uses for the dead key.
+# A dead key followed by a space gives the accent by itself.
+
+# dead_grave
+compose '`' 'A' to U+00C0  # À
+compose '`' 'a' to U+00E0  # à
+compose '`' 'E' to U+00C8  # È
+compose '`' 'e' to U+00E8  # è
+compose '`' 'I' to U+00CC  # Ì
+compose '`' 'i' to U+00EC  # ì
+compose '`' 'O' to U+00D2  # Ò
+compose '`' 'o' to U+00F2  # ò
+compose '`' 'U' to U+00D9  # Ù
+compose '`' 'u' to U+00F9  # ù
+
+# dead_acute
+compose '\'' 'A' to U+00C1  # Á
+compose '\'' 'a' to U+00E1  # á
+compose '\'' 'E' to U+00C9  # É
+compose '\'' 'e' to U+00E9  # é
+compose '\'' 'I' to U+00CD  # Í
+compose '\'' 'i' to U+00ED  # í
+compose '\'' 'O' to U+00D3  # Ó
+compose '\'' 'o' to U+00F3  # ó
+compose '\'' 'U' to U+00DA  # Ú
+compose '\'' 'u' to U+00FA  # ú
+compose '\'' 'Y' to U+00DD  # Ý
+compose '\'' 'y' to U+00FD  # ý
+compose '\'' 'C' to U+0106  # Ć
+compose '\'' 'c' to U+0107  # ć
+compose '\'' 'N' to U+0143  # Ń
+compose '\'' 'n' to U+0144  # ń
+compose '\'' 'R' to U+0154  # Ŕ
+compose '\'' 'r' to U+0155  # ŕ
+compose '\'' 'S' to U+015A  # Ś
+compose '\'' 's' to U+015B  # ś
+compose '\'' 'Z' to U+0179  # Ź
+compose '\'' 'z' to U+017A  # ź
+
+# dead_circumflex
+compose '^' 'A' to U+00C2  # Â
+compose '^' 'a' to U+00E2  # â
+compose '^' 'E' to U+00CA  # Ê
+compose '^' 'e' to U+00EA  # ê
+compose '^' 'I' to U+00CE  # Î
+compose '^' 'i' to U+00EE  # î
+compose '^' 'O' to U+00D4  # Ô
+compose '^' 'o' to U+00F4  # ô
+compose '^' 'U' to U+00DB  # Û
+compose '^' 'u' to U+00FB  # û
+compose '^' 'C' to U+0108  # Ĉ
+compose '^' 'c' to U+0109  # ĉ
+compose '^' 'G' to U+011C  # Ĝ
+compose '^' 'g' to U+011D  # ĝ
+compose '^' 'H' to U+0124  # Ĥ
+compose '^' 'h' to U+0125  # ĥ
+compose '^' 'J' to U+0134  # Ĵ
+compose '^' 'j' to U+0135  # ĵ
+compose '^' 'S' to U+015C  # Ŝ
+compose '^' 's' to U+015D  # ŝ
+compose '^' 'Y' to U+0176  # Ŷ
+compose '^' 'y' to U+0177  # ŷ
+
+# dead_tilde
+compose '~' 'A' to U+00C3  # Ã
+compose '~' 'a' to U+00E3  # ã
+compose '~' 'E' to U+1EBC  # Ẽ
+compose '~' 'e' to U+1EBD  # ẽ
+compose '~' 'I' to U+0128  # Ĩ
+compose '~' 'i' to U+0129  # ĩ
+compose '~' 'O' to U+00D5  # Õ
+compose '~' 'o' to U+00F5  # õ
+compose '~' 'U' to U+0168  # Ũ
+compose '~' 'u' to U+0169  # ũ
+compose '~' 'N' to U+00D1  # Ñ
+compose '~' 'n' to U+00F1  # ñ
+
+# dead_diaeresis
+compose '"' 'A' to U+00C4  # Ä
+compose '"' 'a' to U+00E4  # ä
+compose '"' 'E' to U+00CB  # Ë
+compose '"' 'e' to U+00EB  # ë
+compose '"' 'I' to U+00CF  # Ï
+compose '"' 'i' to U+00EF  # ï
+compose '"' 'O' to U+00D6  # Ö
+compose '"' 'o' to U+00F6  # ö
+compose '"' 'U' to U+00DC  # Ü
+compose '"' 'u' to U+00FC  # ü
+compose '"' 'Y' to U+0178  # Ÿ
+compose '"' 'y' to U+00FF  # ÿ
+
+# dead_cedilla
+compose ',' 'C' to U+00C7  # Ç
+compose ',' 'c' to U+00E7  # ç
+compose ',' 'S' to U+015E  # Ş
+compose ',' 's' to U+015F  # ş
+compose ',' 'T' to U+0162  # Ţ
+compose ',' 't' to U+0163  # ţ
+compose ',' 'G' to U+0122  # Ģ
+compose ',' 'g' to U+0123  # ģ
+compose ',' 'K' to U+0136  # Ķ
+compose ',' 'k' to U+0137  # ķ
+compose ',' 'L' to U+013B  # Ļ
+compose ',' 'l' to U+013C  # ļ
+compose ',' 'N' to U+0145  # Ņ
+compose ',' 'n' to U+0146  # ņ
+compose ',' 'R' to U+0156  # Ŗ
+compose ',' 'r' to U+0157  # ŗ
+compose ',' ' ' to U+00B8  # ¸
+
+# dead_macron
+compose '_' 'A' to U+0100  # Ā
+compose '_' 'a' to U+0101  # ā
+compose '_' 'E' to U+0112  # Ē
+compose '_' 'e' to U+0113  # ē
+compose '_' 'I' to U+012A  # Ī
+compose '_' 'i' to U+012B  # ī
+compose '_' 'O' to U+014C  # Ō
+compose '_' 'o' to U+014D  # ō
+compose '_' 'U' to U+016A  # Ū
+compose '_' 'u' to U+016B  # ū
+compose '_' ' ' to U+00AF  # ¯
+
+# dead_kbreve
+compose 'U' 'A' to U+0102  # Ă
+compose 'U' 'a' to U+0103  # ă
+compose 'U' 'G' to U+011E  # Ğ
+compose 'U' 'g' to U+011F  # ğ
+compose 'U' 'U' to U+016C  # Ŭ
+compose 'U' 'u' to U+016D  # ŭ
+compose 'U' ' ' to U+02D8  # ˘
+
+# dead_abovedot
+compose '.' 'C' to U+010A  # Ċ
+compose '.' 'c' to U+010B  # ċ
+compose '.' 'E' to U+0116  # Ė
+compose '.' 'e' to U+0117  # ė
+compose '.' 'G' to U+0120  # Ġ
+compose '.' 'g' to U+0121  # ġ
+compose '.' 'I' to U+0130  # İ
+compose '.' 'i' to U+0131  # ı
+compose '.' 'Z' to U+017B  # Ż
+compose '.' 'z' to U+017C  # ż
+
+# dead_abovering
+compose '*' 'A' to U+00C5  # Å
+compose '*' 'a' to U+00E5  # å
+compose '*' 'U' to U+016E  # Ů
+compose '*' 'u' to U+016F  # ů
+compose '*' ' ' to U+00B0  # °
+
+# dead_kdoubleacute
+compose '=' 'O' to U+0150  # Ő
+compose '=' 'o' to U+0151  # ő
+compose '=' 'U' to U+0170  # Ű
+compose '=' 'u' to U+0171  # ű
+compose '=' ' ' to U+02DD  # ˝
+
+# dead_kcaron
+compose 'c' 'C' to U+010C  # Č
+compose 'c' 'c' to U+010D  # č
+compose 'c' 'D' to U+010E  # Ď
+compose 'c' 'd' to U+010F  # ď
+compose 'c' 'E' to U+011A  # Ě
+compose 'c' 'e' to U+011B  # ě
+compose 'c' 'N' to U+0147  # Ň
+compose 'c' 'n' to U+0148  # ň
+compose 'c' 'R' to U+0158  # Ř
+compose 'c' 'r' to U+0159  # ř
+compose 'c' 'S' to U+0160  # Š
+compose 'c' 's' to U+0161  # š
+compose 'c' 'T' to U+0164  # Ť
+compose 'c' 't' to U+0165  # ť
+compose 'c' 'Z' to U+017D  # Ž
+compose 'c' 'z' to U+017E  # ž
+compose 'c' ' ' to U+02C7  # ˇ
+
+# dead_kogonek
+compose 'k' 'A' to U+0104  # Ą
+compose 'k' 'a' to U+0105  # ą
+compose 'k' 'E' to U+0118  # Ę
+compose 'k' 'e' to U+0119  # ę
+compose 'k' 'I' to U+012E  # Į
+compose 'k' 'i' to U+012F  # į
+compose 'k' 'U' to U+0172  # Ų
+compose 'k' 'u' to U+0173  # ų
+compose 'k' ' ' to U+02DB  # ˛
+
+# dead_belowdot
+compose '!' 'A' to U+1EA0  # Ạ
+compose '!' 'a' to U+1EA1  # ạ
+compose '!' 'E' to U+1EB8  # Ẹ
+compose '!' 'e' to U+1EB9  # ẹ
+compose '!' 'I' to U+1ECA  # Ị
+compose '!' 'i' to U+1ECB  # ị
+compose '!' 'O' to U+1ECC  # Ọ
+compose '!' 'o' to U+1ECD  # ọ
+compose '!' 'U' to U+1EE4  # Ụ
+compose '!' 'u' to U+1EE5  # ụ
+compose '!' 'H' to U+1E24  # Ḥ
+compose '!' 'h' to U+1E25  # ḥ
+
+# dead_hook
+compose '?' 'A' to U+1EA2  # Ả
+compose '?' 'a' to U+1EA3  # ả
+compose '?' 'E' to U+1EBA  # Ẻ
+compose '?' 'e' to U+1EBB  # ẻ
+compose '?' 'I' to U+1EC8  # Ỉ
+compose '?' 'i' to U+1EC9  # ỉ
+compose '?' 'O' to U+1ECE  # Ỏ
+compose '?' 'o' to U+1ECF  # ỏ
+compose '?' 'U' to U+1EE6  # Ủ
+compose '?' 'u' to U+1EE7  # ủ
+compose '?' 'Y' to U+1EF6  # Ỷ
+compose '?' 'y' to U+1EF7  # ỷ
+
+# dead_horn
+compose '+' 'O' to U+01A0  # Ơ
+compose '+' 'o' to U+01A1  # ơ
+compose '+' 'U' to U+01AF  # Ư
+compose '+' 'u' to U+01B0  # ư
+
+# dead_stroke
+compose '-' 'D' to U+0110  # Đ
+compose '-' 'd' to U+0111  # đ
+compose '-' 'H' to U+0126  # Ħ
+compose '-' 'h' to U+0127  # ħ
+compose '-' 'L' to U+0141  # Ł
+compose '-' 'l' to U+0142  # ł
+compose '-' 'T' to U+0166  # Ŧ
+compose '-' 't' to U+0167  # ŧ
+compose '-' ' ' to U+002F  # /
+
+# dead_currency
+compose '$' 'C' to U+20A1  # ₡
+compose '$' 'c' to U+00A2  # ¢
+compose '$' 'E' to U+20A0  # ₠
+compose '$' 'e' to U+20AC  # €
+compose '$' 'L' to U+20A4  # ₤
+compose '$' 'l' to U+00A3  # £
+compose '$' ' ' to U+00A4  # ¤
+
+# dead_greek
+compose '@' 'A' to U+0391  # Α
+compose '@' 'a' to U+03B1  # α
+compose '@' 'B' to U+0392  # Β
+compose '@' 'b' to U+03B2  # β
+compose '@' 'D' to U+0394  # Δ
+compose '@' 'd' to U+03B4  # δ
+compose '@' 'E' to U+0395  # Ε
+compose '@' 'e' to U+03B5  # ε
+compose '@' 'F' to U+03A6  # Φ
+compose '@' 'f' to U+03C6  # φ
+compose '@' 'G' to U+0393  # Γ
+compose '@' 'g' to U+03B3  # γ
+compose '@' 'H' to U+0397  # Η
+compose '@' 'h' to U+03B7  # η
+compose '@' 'I' to U+0399  # Ι
+compose '@' 'i' to U+03B9  # ι
+compose '@' 'J' to U+0398  # Θ
+compose '@' 'j' to U+03B8  # θ
+compose '@' 'K' to U+039A  # Κ
+compose '@' 'k' to U+03BA  # κ
+compose '@' 'L' to U+039B  # Λ
+compose '@' 'l' to U+03BB  # λ
+compose '@' 'M' to U+039C  # Μ
+compose '@' 'm' to U+03BC  # μ
+compose '@' 'N' to U+039D  # Ν
+compose '@' 'n' to U+03BD  # ν
+compose '@' 'O' to U+039F  # Ο
+compose '@' 'o' to U+03BF  # ο
+compose '@' 'P' to U+03A0  # Π
+compose '@' 'p' to U+03C0  # π
+compose '@' 'Q' to U+03A7  # Χ
+compose '@' 'q' to U+03C7  # χ
+compose '@' 'R' to U+03A1  # Ρ
+compose '@' 'r' to U+03C1  # ρ
+compose '@' 'S' to U+03A3  # Σ
+compose '@' 's' to U+03C3  # σ
+compose '@' 'T' to U+03A4  # Τ
+compose '@' 't' to U+03C4  # τ
+compose '@' 'U' to U+03A5  # Υ
+compose '@' 'u' to U+03C5  # υ
+compose '@' 'W' to U+03A9  # Ω
+compose '@' 'w' to U+03C9  # ω
+compose '@' 'X' to U+039E  # Ξ
+compose '@' 'x' to U+03BE  # ξ
+compose '@' 'Y' to U+03A8  # Ψ
+compose '@' 'y' to U+03C8  # ψ
+compose '@' 'Z' to U+0396  # Ζ
+compose '@' 'z' to U+03B6  # ζ
+compose '@' ' ' to U+00B5  # µ
