@@ -3,6 +3,7 @@
   lib,
   libxkbcommon,
   runCommand,
+  xkbOptions ? [],
 }:
 runCommand "abnt2ext.xkb" {
   nativeBuildInputs = [libxkbcommon];
@@ -15,5 +16,5 @@ runCommand "abnt2ext.xkb" {
   mkdir symbols
   cp ${./abnt2ext} symbols/abnt2ext
   xkbcli compile-keymap --format v1 --include . --include-defaults \
-    --layout abnt2ext > $out
+    --layout abnt2ext ${lib.optionalString (xkbOptions != []) "--options ${lib.escapeShellArg (lib.concatStringsSep "," xkbOptions)}"} > $out
 ''
