@@ -218,6 +218,9 @@ compose '^' '6' to U+2076  # ⁶
 compose '^' '7' to U+2077  # ⁷
 compose '^' '8' to U+2078  # ⁸
 compose '^' '9' to U+2079  # ⁹
+compose '^' '+' to U+207A  # ⁺
+compose '^' '-' to U+207B  # ⁻
+compose '^' '=' to U+207C  # ⁼
 
 # dead_tilde
 compose '~' 'A' to U+00C3  # Ã
@@ -341,6 +344,9 @@ compose 'c' '6' to U+2086  # ₆
 compose 'c' '7' to U+2087  # ₇
 compose 'c' '8' to U+2088  # ₈
 compose 'c' '9' to U+2089  # ₉
+compose 'c' '+' to U+208A  # ₊
+compose 'c' '-' to U+208B  # ₋
+compose 'c' '=' to U+208C  # ₌
 compose 'c' ' ' to U+02C7  # ˇ
 
 # dead_kogonek
