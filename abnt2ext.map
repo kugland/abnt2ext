@@ -7,7 +7,9 @@
 #
 # Differences from the XKB layout:
 #   - dead_belowmacron (Shift+AltGr+~) does not exist in the kernel.
-#   - Dead keys combine only with the letters listed at the end of this file.
+#   - Dead keys combine only with the characters listed at the end of this file.
+#   - dead_hook and dead_horn are left out, and dead_greek has only the letters
+#     common in mathematics, to stay within the limit on compose entries.
 #   - The Super and Menu keys keep their br-abnt2 console functions.
 
 alt_is_meta
@@ -92,8 +94,8 @@ altgr       keycode 34 = dead_greek   # G: dead_greek
 shift altgr keycode 34 = U+014A       # G: Ŋ
 altgr       keycode 35 = U+02BE       # H: ʾ
 shift altgr keycode 35 = U+02BF       # H: ʿ
-altgr       keycode 36 = dead_hook    # J: dead_hook
-shift altgr keycode 36 = dead_horn    # J: dead_horn
+altgr       keycode 36 = VoidSymbol   # J: (none)
+shift altgr keycode 36 = VoidSymbol   # J: (none)
 altgr       keycode 37 = U+0138       # K: ĸ
 shift altgr keycode 37 = U+2713       # K: ✓
 altgr       keycode 38 = U+0142       # L: ł
@@ -204,6 +206,16 @@ compose '^' 'S' to U+015C  # Ŝ
 compose '^' 's' to U+015D  # ŝ
 compose '^' 'Y' to U+0176  # Ŷ
 compose '^' 'y' to U+0177  # ŷ
+compose '^' '0' to U+2070  # ⁰
+compose '^' '1' to U+00B9  # ¹
+compose '^' '2' to U+00B2  # ²
+compose '^' '3' to U+00B3  # ³
+compose '^' '4' to U+2074  # ⁴
+compose '^' '5' to U+2075  # ⁵
+compose '^' '6' to U+2076  # ⁶
+compose '^' '7' to U+2077  # ⁷
+compose '^' '8' to U+2078  # ⁸
+compose '^' '9' to U+2079  # ⁹
 
 # dead_tilde
 compose '~' 'A' to U+00C3  # Ã
@@ -317,6 +329,16 @@ compose 'c' 'T' to U+0164  # Ť
 compose 'c' 't' to U+0165  # ť
 compose 'c' 'Z' to U+017D  # Ž
 compose 'c' 'z' to U+017E  # ž
+compose 'c' '0' to U+2080  # ₀
+compose 'c' '1' to U+2081  # ₁
+compose 'c' '2' to U+2082  # ₂
+compose 'c' '3' to U+2083  # ₃
+compose 'c' '4' to U+2084  # ₄
+compose 'c' '5' to U+2085  # ₅
+compose 'c' '6' to U+2086  # ₆
+compose 'c' '7' to U+2087  # ₇
+compose 'c' '8' to U+2088  # ₈
+compose 'c' '9' to U+2089  # ₉
 compose 'c' ' ' to U+02C7  # ˇ
 
 # dead_kogonek
@@ -344,26 +366,6 @@ compose '!' 'u' to U+1EE5  # ụ
 compose '!' 'H' to U+1E24  # Ḥ
 compose '!' 'h' to U+1E25  # ḥ
 
-# dead_hook
-compose '?' 'A' to U+1EA2  # Ả
-compose '?' 'a' to U+1EA3  # ả
-compose '?' 'E' to U+1EBA  # Ẻ
-compose '?' 'e' to U+1EBB  # ẻ
-compose '?' 'I' to U+1EC8  # Ỉ
-compose '?' 'i' to U+1EC9  # ỉ
-compose '?' 'O' to U+1ECE  # Ỏ
-compose '?' 'o' to U+1ECF  # ỏ
-compose '?' 'U' to U+1EE6  # Ủ
-compose '?' 'u' to U+1EE7  # ủ
-compose '?' 'Y' to U+1EF6  # Ỷ
-compose '?' 'y' to U+1EF7  # ỷ
-
-# dead_horn
-compose '+' 'O' to U+01A0  # Ơ
-compose '+' 'o' to U+01A1  # ơ
-compose '+' 'U' to U+01AF  # Ư
-compose '+' 'u' to U+01B0  # ư
-
 # dead_stroke
 compose '-' 'D' to U+0110  # Đ
 compose '-' 'd' to U+0111  # đ
@@ -384,53 +386,37 @@ compose '$' 'L' to U+20A4  # ₤
 compose '$' 'l' to U+00A3  # £
 compose '$' ' ' to U+00A4  # ¤
 
-# dead_greek
-compose '@' 'A' to U+0391  # Α
+# dead_greek (only the letters common in mathematics)
 compose '@' 'a' to U+03B1  # α
-compose '@' 'B' to U+0392  # Β
 compose '@' 'b' to U+03B2  # β
 compose '@' 'D' to U+0394  # Δ
 compose '@' 'd' to U+03B4  # δ
-compose '@' 'E' to U+0395  # Ε
 compose '@' 'e' to U+03B5  # ε
 compose '@' 'F' to U+03A6  # Φ
 compose '@' 'f' to U+03C6  # φ
 compose '@' 'G' to U+0393  # Γ
 compose '@' 'g' to U+03B3  # γ
-compose '@' 'H' to U+0397  # Η
 compose '@' 'h' to U+03B7  # η
-compose '@' 'I' to U+0399  # Ι
 compose '@' 'i' to U+03B9  # ι
 compose '@' 'J' to U+0398  # Θ
 compose '@' 'j' to U+03B8  # θ
-compose '@' 'K' to U+039A  # Κ
 compose '@' 'k' to U+03BA  # κ
 compose '@' 'L' to U+039B  # Λ
 compose '@' 'l' to U+03BB  # λ
-compose '@' 'M' to U+039C  # Μ
 compose '@' 'm' to U+03BC  # μ
-compose '@' 'N' to U+039D  # Ν
 compose '@' 'n' to U+03BD  # ν
-compose '@' 'O' to U+039F  # Ο
-compose '@' 'o' to U+03BF  # ο
 compose '@' 'P' to U+03A0  # Π
 compose '@' 'p' to U+03C0  # π
-compose '@' 'Q' to U+03A7  # Χ
 compose '@' 'q' to U+03C7  # χ
-compose '@' 'R' to U+03A1  # Ρ
 compose '@' 'r' to U+03C1  # ρ
 compose '@' 'S' to U+03A3  # Σ
 compose '@' 's' to U+03C3  # σ
-compose '@' 'T' to U+03A4  # Τ
 compose '@' 't' to U+03C4  # τ
-compose '@' 'U' to U+03A5  # Υ
-compose '@' 'u' to U+03C5  # υ
 compose '@' 'W' to U+03A9  # Ω
 compose '@' 'w' to U+03C9  # ω
 compose '@' 'X' to U+039E  # Ξ
 compose '@' 'x' to U+03BE  # ξ
 compose '@' 'Y' to U+03A8  # Ψ
 compose '@' 'y' to U+03C8  # ψ
-compose '@' 'Z' to U+0396  # Ζ
 compose '@' 'z' to U+03B6  # ζ
 compose '@' ' ' to U+00B5  # µ
