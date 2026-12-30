@@ -37,6 +37,7 @@
 
         checks = {
           inherit (config.packages) abnt2ext-keymap;
+          nixos-module = import ./tests/nixos.nix {inherit pkgs;};
           console-keymap = pkgs.runCommand "abnt2ext-console-keymap" {nativeBuildInputs = [pkgs.kbd];} ''
             sed 's/^keycode 58 = Caps_Lock$/keycode 58 = Control/' ${consoleMap} > expected.map
             if cmp -s ${consoleMap} expected.map; then

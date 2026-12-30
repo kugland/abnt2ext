@@ -3,50 +3,71 @@
   lib,
   config,
   ...
-}:
-with lib;
-let
-  cfg = config.customization.abnt2ext;
+}: let
+  cfg = config.i18n.abnt2ext;
 in {
-  options.customization.abnt2ext = {
-    enable = mkEnableOption "Enable ABNT2 extended keyboard layout";
-    setAsDefault = mkOption {
+  options.i18n.abnt2ext = {
+    enable = lib.mkEnableOption "the ABNT2 Extended keyboard layout";
+
+    defaultLayout = lib.mkOption {
       type = lib.types.bool;
       default = false;
-      description = "Set ABNT2 extended keyboard layout as default";
-    };
-    setAsConsoleKeyMap = mkOption {
-      type = lib.types.bool;
-      default = cfg.setAsDefault;
-      defaultText = literalExpression "config.customization.abnt2ext.setAsDefault";
       description = ''
-        Use the ABNT2 extended keymap on the virtual consoles. Caps Lock acts
-        as Control in it. An explicit `console.keyMap` takes precedence.
+        Whether to use ABNT2 Extended as the default keyboard layout. An
+        explicit {option}`services.xserver.xkb.layout` takes precedence.
       '';
     };
-    compiledKeymap = mkOption {
+
+    capsLockAsControl = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Whether Caps Lock acts as Control, on the virtual consoles and, with
+        {option}`i18n.abnt2ext.defaultLayout`, in graphical sessions.
+
+        In the latter case this defines {option}`services.xserver.xkb.options`,
+        which replaces its default, `terminate:ctrl_alt_bksp`. To keep
+        Ctrl+Alt+Backspace, add that value to the option yourself.
+      '';
+    };
+
+    console.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = cfg.defaultLayout;
+      defaultText = lib.literalExpression "config.i18n.abnt2ext.defaultLayout";
+      description = ''
+        Whether to use ABNT2 Extended on the virtual consoles. An explicit
+        {option}`console.keyMap` takes precedence.
+      '';
+    };
+
+    keymap = lib.mkOption {
       type = lib.types.package;
       readOnly = true;
-      default = pkgs.callPackage ./package.nix {};
-      defaultText = literalMD "keymap compiled from the `abnt2ext` symbols file";
+      default = pkgs.callPackage ./package.nix {
+        xkbOptions = lib.optional cfg.capsLockAsControl "caps:ctrl_modifier";
+      };
+      defaultText = lib.literalMD "keymap compiled from the `abnt2ext` symbols file";
       description = ''
-        Complete XKB keymap file, for example for Hyprland's `kb_file` or
-        Sway's `xkb_file`. It is only built if something uses it.
+        Complete XKB keymap file, for programs that cannot load a layout by its
+        name. It is only built if something uses it.
       '';
     };
   };
 
-  config = mkIf cfg.enable {
+  config = lib.mkIf cfg.enable {
     services.xserver.xkb = {
       extraLayouts.abnt2ext = {
         description = "ABNT2 extended keyboard";
-        languages = ["br"];
+        languages = ["por"];
         symbolsFile = ./abnt2ext;
       };
-      layout = mkIf cfg.setAsDefault "abnt2ext";
-      variant = mkIf cfg.setAsDefault "";
+      layout = lib.mkIf cfg.defaultLayout (lib.mkDefault "abnt2ext");
+      options = lib.mkIf (cfg.defaultLayout && cfg.capsLockAsControl) "caps:ctrl_modifier";
     };
 
-    console.keyMap = mkIf cfg.setAsConsoleKeyMap (mkDefault "${./abnt2ext.map}");
+    console.keyMap = lib.mkIf cfg.console.enable (
+      lib.mkDefault "${pkgs.callPackage ./console-map.nix {inherit (cfg) capsLockAsControl;}}"
+    );
   };
 }
