@@ -9,14 +9,14 @@
 
   xkbOptions = lib.optional cfg.capsLockAsControl "caps:ctrl_modifier" ++ cfg.xkbOptions;
 
-  # The settings of a compositor, with the prefix of its XKB setting names.
-  mkInput = prefix:
-    {"${prefix}_layout" = lib.mkDefault "abnt2ext";}
-    // lib.optionalAttrs (xkbOptions != []) {
-      "${prefix}_options" = lib.mkDefault (lib.concatStringsSep "," xkbOptions);
-    };
+  xkbOptionsString = lib.concatStringsSep "," xkbOptions;
 
   hyprlandInputPath = lib.optional (hyprland.configType == "lua") "config" ++ ["input"];
+
+  # The input blocks that apply to all keyboards and have a keymap file.
+  swayFileInputs =
+    lib.filter (name: (sway.config.input.${name} or {}) ? xkb_file)
+    (lib.optionals (sway.config != null) ["*" "type:keyboard"]);
 
   mkLeftoverWarning = option: ''
     `${option}` is set, so the compositor ignores the layout and options from
@@ -94,10 +94,22 @@ in {
 
     wayland.windowManager = {
       hyprland.settings = lib.mkIf cfg.hyprland.enable (
-        lib.setAttrByPath hyprlandInputPath (mkInput "kb")
+        lib.setAttrByPath hyprlandInputPath (
+          {kb_layout = lib.mkDefault "abnt2ext";}
+          // lib.optionalAttrs (xkbOptions != []) {
+            kb_options = lib.mkDefault xkbOptionsString;
+          }
+        )
       );
       sway = lib.mkIf cfg.sway.enable {
-        config.input."type:keyboard" = mkInput "xkb";
+        # Not in config.input: config may be null, and there these settings
+        # would override the ones for all devices, "*". Here, any later
+        # setting takes precedence.
+        extraConfigEarly = lib.concatLines (
+          [''input "type:keyboard" {'' "  xkb_layout abnt2ext"]
+          ++ lib.optional (xkbOptions != []) "  xkb_options ${xkbOptionsString}"
+          ++ ["}"]
+        );
         # The check runs in the build sandbox, which does not have the layout.
         checkConfig = lib.mkDefault false;
       };
@@ -110,9 +122,9 @@ in {
       ) (mkLeftoverWarning (
         lib.showOption (["wayland" "windowManager" "hyprland" "settings"] ++ hyprlandInputPath ++ ["kb_file"])
       ))
-      ++ lib.optional (
-        cfg.sway.enable
-        && sway.config.input."type:keyboard" ? xkb_file
-      ) (mkLeftoverWarning ''wayland.windowManager.sway.config.input."type:keyboard".xkb_file'');
+      ++ lib.optionals cfg.sway.enable (
+        map (name: mkLeftoverWarning ''wayland.windowManager.sway.config.input."${name}".xkb_file'')
+        swayFileInputs
+      );
   };
 }

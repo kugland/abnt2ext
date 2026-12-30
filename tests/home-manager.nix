@@ -29,7 +29,14 @@
           type = lib.types.bool;
           default = true;
         };
-        config = settingsOption;
+        config = lib.mkOption {
+          type = lib.types.nullOr (lib.types.attrsOf lib.types.anything);
+          default = {};
+        };
+        extraConfigEarly = lib.mkOption {
+          type = lib.types.lines;
+          default = "";
+        };
       };
     };
   };
@@ -48,7 +55,7 @@
     })
     .config;
 
-  sway = cfg: (eval cfg).wayland.windowManager.sway.config;
+  sway = cfg: (eval cfg).wayland.windowManager.sway.extraConfigEarly;
   hyprland = cfg: (eval cfg).wayland.windowManager.hyprland.settings;
 
   failures = lib.runTests {
@@ -58,13 +65,13 @@
       in {
         source = config.xdg.configFile."xkb/symbols/abnt2ext".source;
         hyprland = config.wayland.windowManager.hyprland.settings;
-        sway = config.wayland.windowManager.sway.config;
+        sway = config.wayland.windowManager.sway.extraConfigEarly;
         inherit (config) warnings;
       };
       expected = {
         source = ../abnt2ext;
         hyprland = {};
-        sway = {};
+        sway = "";
         warnings = [];
       };
     };
@@ -77,11 +84,11 @@
         };
       in {
         inherit (config.xdg) configFile;
-        sway = config.wayland.windowManager.sway.config;
+        sway = config.wayland.windowManager.sway.extraConfigEarly;
       };
       expected = {
         configFile = {};
-        sway = {};
+        sway = "";
       };
     };
 
@@ -100,7 +107,11 @@
 
     testSway = {
       expr = sway {wayland.windowManager.sway.enable = true;};
-      expected.input."type:keyboard".xkb_layout = "abnt2ext";
+      expected = ''
+        input "type:keyboard" {
+          xkb_layout abnt2ext
+        }
+      '';
     };
 
     testSwayOptions = {
@@ -109,20 +120,31 @@
         i18n.abnt2ext.capsLockAsControl = true;
         i18n.abnt2ext.xkbOptions = ["compose:menu"];
       };
-      expected.input."type:keyboard" = {
-        xkb_layout = "abnt2ext";
-        xkb_options = "caps:ctrl_modifier,compose:menu";
-      };
+      expected = ''
+        input "type:keyboard" {
+          xkb_layout abnt2ext
+          xkb_options caps:ctrl_modifier,compose:menu
+        }
+      '';
     };
 
-    testSwayExplicit = {
-      expr = sway {
-        wayland.windowManager.sway = {
-          enable = true;
-          config.input."type:keyboard".xkb_layout = "abnt2ext,us";
+    # For users who write the whole configuration in extraConfig.
+    testSwayNullConfig = {
+      expr = let
+        config = eval {
+          wayland.windowManager.sway.enable = true;
+          wayland.windowManager.sway.config = null;
         };
+      in {
+        inherit (config) warnings;
+        inherit (config.wayland.windowManager.sway) config;
+        hasLayout = lib.hasInfix "xkb_layout abnt2ext" config.wayland.windowManager.sway.extraConfigEarly;
       };
-      expected.input."type:keyboard".xkb_layout = "abnt2ext,us";
+      expected = {
+        warnings = [];
+        config = null;
+        hasLayout = true;
+      };
     };
 
     testSwayOff = {
@@ -130,7 +152,20 @@
         wayland.windowManager.sway.enable = true;
         i18n.abnt2ext.sway.enable = false;
       };
-      expected = {};
+      expected = "";
+    };
+
+    # Sway applies the settings for all devices to the keyboards too.
+    testSwayLeftoverFileForAll = {
+      expr =
+        lib.length
+        (eval {
+          wayland.windowManager.sway = {
+            enable = true;
+            config.input."*".xkb_file = "/old.xkb";
+          };
+        }).warnings;
+      expected = 1;
     };
 
     # The check runs in a sandbox that does not have the layout.
