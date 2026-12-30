@@ -7,8 +7,8 @@ sessions and for the Linux console.
 Arch Linux
 ----------
 
-Build and install the package with `makepkg -si`. Then, to enable the layout
-globally, run as root:
+Install [abnt2-ext] from the AUR. Then, to enable the layout globally, run as
+root:
 
     localectl set-x11-keymap --no-convert abnt2ext
 
@@ -20,6 +20,8 @@ To use the layout on the virtual consoles, run as root:
     localectl set-keymap --no-convert abnt2ext
 
 With `abnt2ext-ctrl` instead, Caps Lock acts as Control.
+
+[abnt2-ext]: https://aur.archlinux.org/packages/abnt2-ext
 
 NixOS and Home Manager
 ----------------------
