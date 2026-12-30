@@ -6,7 +6,16 @@
   inputs.flake-compat.url = "github:edolstra/flake-compat";
   inputs.flake-compat.flake = false;
 
-  outputs = inputs @ {flake-parts, ...}:
+  outputs = inputs @ {flake-parts, ...}: let
+    nixosModules = {
+      abnt2ext = ./module.nix;
+      default = ./module.nix;
+    };
+    homeModules = {
+      abnt2ext = ./hm-module.nix;
+      default = ./hm-module.nix;
+    };
+  in
     flake-parts.lib.mkFlake {inherit inputs;} {
       imports = [flake-parts.flakeModules.modules];
 
@@ -16,9 +25,12 @@
         "aarch64-linux"
       ];
 
-      flake.modules.nixos = {
-        abnt2ext = ./module.nix;
-        default = ./module.nix;
+      flake = {
+        inherit nixosModules homeModules;
+        modules = {
+          nixos = nixosModules;
+          homeManager = homeModules;
+        };
       };
 
       perSystem = {
@@ -38,6 +50,7 @@
         checks = {
           inherit (config.packages) abnt2ext-keymap;
           nixos-module = import ./tests/nixos.nix {inherit pkgs;};
+          home-manager-module = import ./tests/home-manager.nix {inherit pkgs;};
           console-keymap = pkgs.runCommand "abnt2ext-console-keymap" {nativeBuildInputs = [pkgs.kbd];} ''
             sed 's/^keycode 58 = Caps_Lock$/keycode 58 = Control/' ${consoleMap} > expected.map
             if cmp -s ${consoleMap} expected.map; then
