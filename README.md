@@ -19,8 +19,6 @@ To use the layout on the virtual consoles, run as root:
 
     localectl set-keymap --no-convert abnt2ext
 
-With `abnt2ext-caps-ctrl` instead, Caps Lock acts as Control.
-
 [abnt2-ext]: https://aur.archlinux.org/packages/abnt2-ext
 
 NixOS and Home Manager

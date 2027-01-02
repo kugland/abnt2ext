@@ -13,9 +13,6 @@
 #     the letters common in mathematics, to stay within the limit on compose
 #     entries.
 #   - The Super and Menu keys keep their br-abnt2 console functions.
-#
-# To make Caps Lock act as Control, append this line to a copy of this file:
-#   keycode 58 = Control
 
 alt_is_meta
 keymaps 0-6,8,12
