@@ -220,6 +220,7 @@ compose '^' '9' to U+2079  # ⁹
 compose '^' '+' to U+207A  # ⁺
 compose '^' '-' to U+207B  # ⁻
 compose '^' '=' to U+207C  # ⁼
+compose '^' 'n' to U+207F  # ⁿ
 
 # dead_tilde
 compose '~' 'A' to U+00C3  # Ã
@@ -234,6 +235,7 @@ compose '~' 'U' to U+0168  # Ũ
 compose '~' 'u' to U+0169  # ũ
 compose '~' 'N' to U+00D1  # Ñ
 compose '~' 'n' to U+00F1  # ñ
+compose '~' '=' to U+2248  # ≈
 
 # dead_diaeresis
 compose '"' 'A' to U+00C4  # Ä
@@ -264,6 +266,7 @@ compose ',' 'L' to U+013B  # Ļ
 compose ',' 'l' to U+013C  # ļ
 compose ',' 'N' to U+0145  # Ņ
 compose ',' 'n' to U+0146  # ņ
+compose ',' '"' to U+201E  # „
 
 # dead_macron
 compose '_' 'A' to U+0100  # Ā
@@ -357,6 +360,10 @@ compose 'k' 'O' to U+01EA  # Ǫ
 compose 'k' 'o' to U+01EB  # ǫ
 compose 'k' 'U' to U+0172  # Ų
 compose 'k' 'u' to U+0173  # ų
+compose 'k' 'S' to U+0218  # Ș
+compose 'k' 's' to U+0219  # ș
+compose 'k' 'T' to U+021A  # Ț
+compose 'k' 't' to U+021B  # ț
 
 # dead_belowdot
 compose '!' 'A' to U+1EA0  # Ạ
