@@ -387,9 +387,11 @@ compose '-' 't' to U+0167  # ŧ
 compose '$' 'c' to U+00A2  # ¢
 compose '$' 'l' to U+00A3  # £
 
-# dead_greek (only the letters common in mathematics)
+# dead_greek (only the letters common in mathematics, on the keys of Beta Code)
 compose '@' 'a' to U+03B1  # α
 compose '@' 'b' to U+03B2  # β
+compose '@' 'C' to U+039E  # Ξ
+compose '@' 'c' to U+03BE  # ξ
 compose '@' 'D' to U+0394  # Δ
 compose '@' 'd' to U+03B4  # δ
 compose '@' 'e' to U+03B5  # ε
@@ -399,8 +401,6 @@ compose '@' 'G' to U+0393  # Γ
 compose '@' 'g' to U+03B3  # γ
 compose '@' 'h' to U+03B7  # η
 compose '@' 'i' to U+03B9  # ι
-compose '@' 'J' to U+0398  # Θ
-compose '@' 'j' to U+03B8  # θ
 compose '@' 'k' to U+03BA  # κ
 compose '@' 'L' to U+039B  # Λ
 compose '@' 'l' to U+03BB  # λ
@@ -408,15 +408,15 @@ compose '@' 'm' to U+03BC  # μ
 compose '@' 'n' to U+03BD  # ν
 compose '@' 'P' to U+03A0  # Π
 compose '@' 'p' to U+03C0  # π
-compose '@' 'q' to U+03C7  # χ
+compose '@' 'Q' to U+0398  # Θ
+compose '@' 'q' to U+03B8  # θ
 compose '@' 'r' to U+03C1  # ρ
 compose '@' 'S' to U+03A3  # Σ
 compose '@' 's' to U+03C3  # σ
 compose '@' 't' to U+03C4  # τ
 compose '@' 'W' to U+03A9  # Ω
 compose '@' 'w' to U+03C9  # ω
-compose '@' 'X' to U+039E  # Ξ
-compose '@' 'x' to U+03BE  # ξ
+compose '@' 'x' to U+03C7  # χ
 compose '@' 'Y' to U+03A8  # Ψ
 compose '@' 'y' to U+03C8  # ψ
 compose '@' 'z' to U+03B6  # ζ
