@@ -7,6 +7,7 @@
 #
 # Differences from the XKB layout:
 #   - dead_belowmacron (Shift+AltGr+~) does not exist in the kernel.
+#   - Ŋ (Shift+AltGr+G) is left out.
 #   - Dead keys combine only with the characters listed at the end of this file.
 #   - dead_hook and dead_horn are left out, and dead_greek has only the letters
 #     common in mathematics, to stay within the limit on compose entries.
@@ -94,7 +95,7 @@ shift altgr keycode 32 = U+00D0       # D: Ð
 altgr       keycode 33 = U+0192       # F: ƒ
 shift altgr keycode 33 = U+00AA       # F: ª
 altgr       keycode 34 = dead_greek   # G: dead_greek
-shift altgr keycode 34 = U+014A       # G: Ŋ
+shift altgr keycode 34 = VoidSymbol   # G: (none)
 altgr       keycode 35 = U+02BE       # H: ʾ
 shift altgr keycode 35 = U+02BF       # H: ʿ
 altgr       keycode 36 = VoidSymbol   # J: (none)
@@ -206,8 +207,6 @@ compose '^' 'J' to U+0134  # Ĵ
 compose '^' 'j' to U+0135  # ĵ
 compose '^' 'S' to U+015C  # Ŝ
 compose '^' 's' to U+015D  # ŝ
-compose '^' 'Y' to U+0176  # Ŷ
-compose '^' 'y' to U+0177  # ŷ
 compose '^' '0' to U+2070  # ⁰
 compose '^' '1' to U+00B9  # ¹
 compose '^' '2' to U+00B2  # ²
