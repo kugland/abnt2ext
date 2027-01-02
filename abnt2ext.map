@@ -9,8 +9,9 @@
 #   - dead_belowmacron (Shift+AltGr+~) does not exist in the kernel.
 #   - Ŋ (Shift+AltGr+G) is left out.
 #   - Dead keys combine only with the characters listed at the end of this file.
-#   - dead_hook and dead_horn are left out, and dead_greek has only the letters
-#     common in mathematics, to stay within the limit on compose entries.
+#   - dead_belowdot, dead_hook and dead_horn are left out, and dead_greek has only
+#     the letters common in mathematics, to stay within the limit on compose
+#     entries.
 #   - The Super and Menu keys keep their br-abnt2 console functions.
 #
 # To make Caps Lock act as Control, append this line to a copy of this file:
@@ -58,7 +59,7 @@ keycode 43 = bracketright braceright      U+00BA         U+00BB             # º
 keycode 51 = comma        less            U+2026         U+2264             # … ≤
 keycode 52 = period       greater         U+00B7         U+2265             # · ≥
   control keycode 52 = Compose
-keycode 53 = semicolon    colon           dead_belowdot  dead_abovedot      # dead_belowdot dead_abovedot
+keycode 53 = semicolon    colon           VoidSymbol     dead_abovedot      # (none) dead_abovedot
 keycode 86 = backslash    bar             dead_stroke    dead_abovering     # dead_stroke dead_abovering
   alt keycode 86 = Meta_less
 keycode 89 = slash        question        U+00B0         U+00BF             # ° ¿
@@ -197,16 +198,6 @@ compose '^' 'O' to U+00D4  # Ô
 compose '^' 'o' to U+00F4  # ô
 compose '^' 'U' to U+00DB  # Û
 compose '^' 'u' to U+00FB  # û
-compose '^' 'C' to U+0108  # Ĉ
-compose '^' 'c' to U+0109  # ĉ
-compose '^' 'G' to U+011C  # Ĝ
-compose '^' 'g' to U+011D  # ĝ
-compose '^' 'H' to U+0124  # Ĥ
-compose '^' 'h' to U+0125  # ĥ
-compose '^' 'J' to U+0134  # Ĵ
-compose '^' 'j' to U+0135  # ĵ
-compose '^' 'S' to U+015C  # Ŝ
-compose '^' 's' to U+015D  # ŝ
 compose '^' '0' to U+2070  # ⁰
 compose '^' '1' to U+00B9  # ¹
 compose '^' '2' to U+00B2  # ²
@@ -256,8 +247,6 @@ compose ',' 'C' to U+00C7  # Ç
 compose ',' 'c' to U+00E7  # ç
 compose ',' 'S' to U+015E  # Ş
 compose ',' 's' to U+015F  # ş
-compose ',' 'T' to U+0162  # Ţ
-compose ',' 't' to U+0163  # ţ
 compose ',' 'G' to U+0122  # Ģ
 compose ',' 'g' to U+0123  # ģ
 compose ',' 'K' to U+0136  # Ķ
@@ -365,20 +354,6 @@ compose 'k' 's' to U+0219  # ș
 compose 'k' 'T' to U+021A  # Ț
 compose 'k' 't' to U+021B  # ț
 
-# dead_belowdot
-compose '!' 'A' to U+1EA0  # Ạ
-compose '!' 'a' to U+1EA1  # ạ
-compose '!' 'E' to U+1EB8  # Ẹ
-compose '!' 'e' to U+1EB9  # ẹ
-compose '!' 'I' to U+1ECA  # Ị
-compose '!' 'i' to U+1ECB  # ị
-compose '!' 'O' to U+1ECC  # Ọ
-compose '!' 'o' to U+1ECD  # ọ
-compose '!' 'U' to U+1EE4  # Ụ
-compose '!' 'u' to U+1EE5  # ụ
-compose '!' 'H' to U+1E24  # Ḥ
-compose '!' 'h' to U+1E25  # ḥ
-
 # dead_stroke
 compose '-' 'D' to U+0110  # Đ
 compose '-' 'd' to U+0111  # đ
@@ -386,8 +361,6 @@ compose '-' 'H' to U+0126  # Ħ
 compose '-' 'h' to U+0127  # ħ
 compose '-' 'L' to U+0141  # Ł
 compose '-' 'l' to U+0142  # ł
-compose '-' 'T' to U+0166  # Ŧ
-compose '-' 't' to U+0167  # ŧ
 
 # dead_currency
 compose '$' 'c' to U+00A2  # ¢
