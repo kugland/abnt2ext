@@ -147,7 +147,7 @@ keycode 126 = Scroll_Forward
 keycode 127 = Compose
 
 # Dead keys. The first character is the one the kernel uses for the dead key.
-# A dead key followed by a space gives the accent by itself.
+# A dead key followed by a space gives that character by itself.
 
 # dead_grave
 compose '`' 'A' to U+00C0  # À
@@ -265,9 +265,6 @@ compose ',' 'L' to U+013B  # Ļ
 compose ',' 'l' to U+013C  # ļ
 compose ',' 'N' to U+0145  # Ņ
 compose ',' 'n' to U+0146  # ņ
-compose ',' 'R' to U+0156  # Ŗ
-compose ',' 'r' to U+0157  # ŗ
-compose ',' ' ' to U+00B8  # ¸
 
 # dead_macron
 compose '_' 'A' to U+0100  # Ā
@@ -280,7 +277,6 @@ compose '_' 'O' to U+014C  # Ō
 compose '_' 'o' to U+014D  # ō
 compose '_' 'U' to U+016A  # Ū
 compose '_' 'u' to U+016B  # ū
-compose '_' ' ' to U+00AF  # ¯
 
 # dead_kbreve
 compose 'U' 'A' to U+0102  # Ă
@@ -295,7 +291,6 @@ compose 'U' 'O' to U+014E  # Ŏ
 compose 'U' 'o' to U+014F  # ŏ
 compose 'U' 'U' to U+016C  # Ŭ
 compose 'U' 'u' to U+016D  # ŭ
-compose 'U' ' ' to U+02D8  # ˘
 
 # dead_abovedot
 compose '.' 'C' to U+010A  # Ċ
@@ -314,14 +309,12 @@ compose '*' 'A' to U+00C5  # Å
 compose '*' 'a' to U+00E5  # å
 compose '*' 'U' to U+016E  # Ů
 compose '*' 'u' to U+016F  # ů
-compose '*' ' ' to U+00B0  # °
 
 # dead_kdoubleacute
 compose '=' 'O' to U+0150  # Ő
 compose '=' 'o' to U+0151  # ő
 compose '=' 'U' to U+0170  # Ű
 compose '=' 'u' to U+0171  # ű
-compose '=' ' ' to U+02DD  # ˝
 
 # dead_kcaron
 compose 'c' 'C' to U+010C  # Č
@@ -353,7 +346,6 @@ compose 'c' '9' to U+2089  # ₉
 compose 'c' '+' to U+208A  # ₊
 compose 'c' '-' to U+208B  # ₋
 compose 'c' '=' to U+208C  # ₌
-compose 'c' ' ' to U+02C7  # ˇ
 
 # dead_kogonek
 compose 'k' 'A' to U+0104  # Ą
@@ -366,7 +358,6 @@ compose 'k' 'O' to U+01EA  # Ǫ
 compose 'k' 'o' to U+01EB  # ǫ
 compose 'k' 'U' to U+0172  # Ų
 compose 'k' 'u' to U+0173  # ų
-compose 'k' ' ' to U+02DB  # ˛
 
 # dead_belowdot
 compose '!' 'A' to U+1EA0  # Ạ
@@ -391,16 +382,10 @@ compose '-' 'L' to U+0141  # Ł
 compose '-' 'l' to U+0142  # ł
 compose '-' 'T' to U+0166  # Ŧ
 compose '-' 't' to U+0167  # ŧ
-compose '-' ' ' to U+002F  # /
 
 # dead_currency
-compose '$' 'C' to U+20A1  # ₡
 compose '$' 'c' to U+00A2  # ¢
-compose '$' 'E' to U+20A0  # ₠
-compose '$' 'e' to U+20AC  # €
-compose '$' 'L' to U+20A4  # ₤
 compose '$' 'l' to U+00A3  # £
-compose '$' ' ' to U+00A4  # ¤
 
 # dead_greek (only the letters common in mathematics)
 compose '@' 'a' to U+03B1  # α
@@ -435,4 +420,3 @@ compose '@' 'x' to U+03BE  # ξ
 compose '@' 'Y' to U+03A8  # Ψ
 compose '@' 'y' to U+03C8  # ψ
 compose '@' 'z' to U+03B6  # ζ
-compose '@' ' ' to U+00B5  # µ
